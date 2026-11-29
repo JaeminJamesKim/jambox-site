@@ -13,11 +13,11 @@ const ASSOCIATION = {
     details: [
       {
         appID: "U48F7J9N3L.com.jambox.sharelog",
-        paths: ["/apps/sharelog/s", "/apps/sharelog/s/*"],
+        paths: ["/apps/sharelog/s", "/apps/sharelog/s/*", "/apps/sharelog/f", "/apps/sharelog/f/*"],
       },
       {
         appID: "U48F7J9N3L.com.sharelog.sharelog",
-        paths: ["/apps/sharelog/s", "/apps/sharelog/s/*"],
+        paths: ["/apps/sharelog/s", "/apps/sharelog/s/*", "/apps/sharelog/f", "/apps/sharelog/f/*"],
       },
     ],
   },
