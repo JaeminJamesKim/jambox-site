@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noindex,nofollow">
+  <meta property="og:title" content="A shared folder on Sharelog">
+  <meta property="og:description" content="Collect links together. Open Sharelog to review your invitation.">
+  <title>Sharelog · Shared folder</title>
+  <style>
+    :root{font-family:system-ui,"Apple SD Gothic Neo",sans-serif;color:#202124;background:#f4f0ea}
+    *{box-sizing:border-box}[hidden]{display:none!important}
+    body{margin:0;min-height:100dvh;display:grid;place-items:center;padding:24px 16px}
+    main{max-width:440px;width:100%;padding:32px 24px;background:#fffcf8;border-radius:28px;box-shadow:0 18px 50px #17192312}
+    .mark{display:grid;place-items:center;background:#ff6b4a;color:white;border-radius:16px;width:56px;height:56px;font-size:25px;font-weight:800}
+    h1{font-size:1.8rem;line-height:1.2;letter-spacing:-.03em;overflow-wrap:anywhere;margin:20px 0 10px}
+    p{line-height:1.55;color:#667085;margin:0 0 20px;overflow-wrap:anywhere}.actions{display:grid;gap:10px}
+    a,button{display:block;padding:14px 16px;text-align:center;text-decoration:none;border-radius:16px;font:inherit;font-weight:700;color:#202124;border:1px solid #20212424;background:transparent;cursor:pointer}
+    a.primary{background:#ff6b4a;border-color:transparent}:focus-visible{outline:3px solid #202124;outline-offset:3px}
+    input{width:100%;padding:12px;border:1px solid #667085;border-radius:8px;font:inherit}
+    .hint{font-size:.9rem;margin:20px 0 0}.status{font-size:.95rem}#preview{font-weight:600;color:#202124}
+  </style>
+</head>
+<body>
+  <main>
+    <div class="mark" aria-hidden="true">S</div>
+    <h1 id="headline">A folder to share</h1>
+    <p id="preview" hidden></p>
+    <p id="body">Collect links together. Open Sharelog to review the invitation and choose whether to join.</p>
+    <p id="status" class="status" aria-live="polite"></p>
+    <div class="actions">
+      <a class="primary" id="open" href="#">Open in Sharelog</a>
+      <button id="copy-invite" hidden type="button">Copy invitation link</button>
+      <input id="manual-link" hidden type="url" dir="ltr" readonly aria-labelledby="copy-invite">
+      <p id="copy-help" hidden aria-live="polite"></p>
+      <a id="android" href="https://play.google.com/store/apps/details?id=com.jambox.sharelog">Get it on Google Play</a>
+      <a id="apple" href="https://apps.apple.com/app/id6815770283">Download on the App Store</a>
+    </div>
+    <p class="hint" id="hint">After installing Sharelog, come back to this invitation and open it again.</p>
+  </main>
+  <script>
+    const copy = {
+      en:{title:"A folder to share",body:"Collect links together. Open Sharelog to review the invitation and choose whether to join.",open:"Open in Sharelog",hint:"After installing Sharelog, come back to this invitation and open it again.",preview:"Invited by {owner} · {count} members",invalid:"This invitation is invalid, expired, or revoked. Ask the sender for a new link.",offline:"Open Sharelog to check this invitation."},
+      ko:{title:"함께 모으는 폴더",body:"링크를 함께 모아 보세요. Sharelog에서 초대를 확인한 후 참여 여부를 선택할 수 있어요.",open:"Sharelog에서 열기",hint:"Sharelog를 설치한 뒤 이 초대로 돌아와 다시 열어 주세요.",preview:"{owner} 님의 초대 · 멤버 {count}명",invalid:"유효하지 않거나 만료 또는 취소된 초대예요. 새 링크를 요청해 주세요.",offline:"Sharelog에서 초대를 확인해 주세요."},
+      ja:{title:"一緒に集めるフォルダ",body:"リンクを一緒に集めましょう。Sharelogで招待を確認して参加するか選べます。",open:"Sharelogで開く",hint:"インストール後、この招待に戻ってもう一度開いてください。",preview:"{owner}からの招待 · {count}人",invalid:"招待が無効、期限切れ、または取り消されています。新しいリンクを依頼してください。",offline:"Sharelogで招待を確認してください。"},
+      zh:{title:"一起收藏的文件夹",body:"一起收藏链接。在 Sharelog 中查看邀请，再决定是否加入。",open:"在 Sharelog 中打开",hint:"安装 Sharelog 后，请返回此邀请并再次打开。",preview:"{owner} 的邀请 · {count} 位成员",invalid:"邀请无效、已过期或已撤销。请发送者提供新链接。",offline:"请在 Sharelog 中查看邀请。"},
+      de:{title:"Gemeinsam Links sammeln",body:"Öffne Sharelog, sieh dir die Einladung an und entscheide, ob du dem Ordner beitreten möchtest.",open:"In Sharelog öffnen",hint:"Kehre nach der Installation zu dieser Einladung zurück und öffne sie erneut.",preview:"Einladung von {owner} · {count} Mitglieder",invalid:"Diese Einladung ist ungültig, abgelaufen oder widerrufen. Bitte um einen neuen Link.",offline:"Öffne Sharelog, um die Einladung zu prüfen."},
+      es:{title:"Una carpeta para compartir",body:"Guarden enlaces juntos. Abre Sharelog para revisar la invitación y decidir si quieres unirte.",open:"Abrir en Sharelog",hint:"Después de instalar Sharelog, vuelve a esta invitación y ábrela de nuevo.",preview:"Invitación de {owner} · {count} miembros",invalid:"La invitación no es válida, ha caducado o se ha revocado. Pide un enlace nuevo.",offline:"Abre Sharelog para revisar esta invitación."},
+      fr:{title:"Un dossier à partager",body:"Enregistrez des liens ensemble. Ouvrez Sharelog pour consulter l’invitation et choisir de rejoindre le dossier.",open:"Ouvrir dans Sharelog",hint:"Après l’installation, revenez à cette invitation et ouvrez-la à nouveau.",preview:"Invitation de {owner} · {count} membres",invalid:"Cette invitation est invalide, expirée ou révoquée. Demandez un nouveau lien.",offline:"Ouvrez Sharelog pour vérifier cette invitation."},
+      ar:{title:"مجلد للمشاركة",body:"اجمعوا الروابط معًا. افتح Sharelog لمراجعة الدعوة واختيار الانضمام.",open:"فتح في Sharelog",hint:"بعد تثبيت Sharelog، عد إلى هذه الدعوة وافتحها مرة أخرى.",preview:"دعوة من {owner} · {count} أعضاء",invalid:"الدعوة غير صالحة أو منتهية أو ملغاة. اطلب رابطًا جديدًا.",offline:"افتح Sharelog للتحقق من هذه الدعوة."}
+    };
+    const recovery = {
+      en:{action:"Copy invitation link",done:"Link copied.",manual:"Select and copy the link above.",steps:"Open Sharelog. Tap + if the link field is closed, paste the link, then tap “Save to trail” to review your invitation."},
+      ko:{action:"초대 링크 복사",done:"링크를 복사했어요.",manual:"위 링크를 선택해 복사하세요.",steps:"Sharelog를 열고 링크 입력창이 닫혀 있으면 +를 누르세요. 링크를 붙여넣고 ‘기록에 저장’을 누르면 초대를 확인할 수 있어요."},
+      ja:{action:"招待リンクをコピー",done:"リンクをコピーしました。",manual:"上のリンクを選択してコピーしてください。",steps:"Sharelogを開き、リンクの入力欄が表示されていなければ＋をタップします。リンクを貼り付けて「軌跡に保存」をタップすると、招待を確認できます。"},
+      zh:{action:"复制邀请链接",done:"已复制链接。",manual:"请选择并复制上方的链接。",steps:"打开 Sharelog。如果没有看到链接输入框，请点按 +。粘贴链接，然后点按“加入足迹”查看邀请。"},
+      de:{action:"Einladungslink kopieren",done:"Link kopiert.",manual:"Wähle den Link oben aus und kopiere ihn.",steps:"Öffne Sharelog. Tippe auf +, falls das Linkfeld geschlossen ist. Füge den Link ein und tippe auf „Auf die Spur legen“, um die Einladung anzusehen."},
+      es:{action:"Copiar enlace de invitación",done:"Enlace copiado.",manual:"Selecciona y copia el enlace de arriba.",steps:"Abre Sharelog. Si el campo de enlace está cerrado, toca +. Pega el enlace y toca «Añadir al rastro» para ver la invitación."},
+      fr:{action:"Copier le lien d’invitation",done:"Lien copié.",manual:"Sélectionnez et copiez le lien ci-dessus.",steps:"Ouvrez Sharelog. Si le champ du lien est fermé, touchez +. Collez le lien et touchez « Ajouter à la trace » pour consulter l’invitation."},
+      ar:{action:"نسخ رابط الدعوة",done:"تم نسخ الرابط.",manual:"حدّد الرابط أعلاه وانسخه.",steps:"افتح Sharelog واضغط على + إذا لم يظهر حقل الرابط. الصق الرابط ثم اضغط على «أضف إلى الأثر» لعرض الدعوة."}
+    };
+    const lang = (navigator.language || "en").slice(0,2), t = copy[lang] || copy.en;
+    const instructions = recovery[lang] || recovery.en;
+    document.documentElement.lang = copy[lang] ? lang : "en";
+    if (lang === "ar") document.documentElement.dir = "rtl";
+    for (const [id,key] of [["headline","title"],["body","body"],["open","open"],["hint","hint"]]) document.getElementById(id).textContent = t[key];
+    const token = new URLSearchParams(location.search).get("t") || "";
+    const valid = /^[A-Za-z0-9_-]{43}$/.test(token), status = document.getElementById("status");
+    const isAndroid = /Android/i.test(navigator.userAgent || "");
+    const isIOS = /iPhone|iPad|iPod/i.test(navigator.userAgent || "") || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+    if (valid) {
+      const query = "t=" + encodeURIComponent(token);
+      const invite = "https://jambox.site/apps/sharelog/f/?" + query;
+      const copyButton = document.getElementById("copy-invite");
+      copyButton.textContent = instructions.action;
+      copyButton.onclick = async () => {
+        const field = document.getElementById("manual-link");
+        const help = document.getElementById("copy-help");
+        try {
+          await navigator.clipboard.writeText(invite);
+          field.hidden = true;
+          help.textContent = instructions.done + " " + instructions.steps;
+        } catch {
+          field.value = invite;
+          field.hidden = false;
+          field.focus();
+          field.select();
+          help.textContent = instructions.manual + " " + instructions.steps;
+        }
+        help.hidden = false;
+      };
+      const play = "https://play.google.com/store/apps/details?id=com.jambox.sharelog&referrer=" + encodeURIComponent(query);
+      document.getElementById("android").href = play;
+      document.getElementById("open").href = isAndroid
+        ? "intent://f?" + query + "#Intent;scheme=sharelog;package=com.jambox.sharelog;S.browser_fallback_url=" + encodeURIComponent(play) + ";end"
+        : "sharelog://f?" + query;
+      if (isAndroid) document.getElementById("apple").hidden = true;
+      if (isIOS) document.getElementById("android").hidden = true;
+      // No redirect timer: joining always follows the person's explicit action.
+      const timeout = new AbortController();
+      const timer = setTimeout(() => timeout.abort(), 8000);
+      fetch("https://asia-northeast3-jambox-sharelog.cloudfunctions.net/resolveFolderInvite", {
+        method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({data:{token}}), signal:timeout.signal, credentials:"omit", referrerPolicy:"no-referrer"
+      }).then(async response => {
+        const text = await response.text();
+        if (text.length > 10000) throw new Error("preview-too-large");
+        const data = JSON.parse(text);
+        if (!response.ok) {
+          if (["NOT_FOUND","FAILED_PRECONDITION","INVALID_ARGUMENT"].includes(data.error?.status)) {
+            status.textContent = t.invalid; document.getElementById("open").hidden = true;
+            return;
+          }
+          throw new Error("preview-unavailable");
+        }
+        const result = data.result;
+        if (!result || typeof result.name !== "string" || result.name.length > 80 || typeof result.ownerName !== "string" || result.ownerName.length > 80 || !Number.isInteger(result.memberCount) || result.memberCount < 1 || result.memberCount > 50) throw new Error("invalid-preview");
+        document.getElementById("headline").textContent = result.name;
+        const preview = document.getElementById("preview");
+        preview.textContent = t.preview.replace("{owner}",result.ownerName).replace("{count}",String(result.memberCount));
+        preview.hidden = false;
+        copyButton.hidden = false;
+      }).catch(() => { status.textContent = t.offline; copyButton.hidden = false; }).finally(() => clearTimeout(timer));
+    } else {
+      status.textContent = t.invalid;
+      document.getElementById("open").hidden = true;
+    }
+  </script>
+</body>
+</html>
