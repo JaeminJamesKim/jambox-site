@@ -8,6 +8,33 @@ export async function generateMetadata(): Promise<Metadata> {
   return { title: t.appsPage.title, description: t.appsPage.body };
 }
 
+function AppBadges({
+  status,
+  inDevelopment = false,
+}: {
+  status: string;
+  inDevelopment?: boolean;
+}) {
+  return (
+    <div className="flex flex-wrap items-center gap-2 text-sm font-semibold">
+      <span
+        className={`whitespace-nowrap rounded-full px-3 py-1 ${
+          inDevelopment
+            ? "bg-wood/25 text-ink-soft"
+            : "bg-forest/12 text-forest-deep"
+        }`}
+      >
+        {status}
+      </span>
+      {["iOS", "Android"].map((platform) => (
+        <span key={platform} className="whitespace-nowrap rounded-full bg-ink/5 px-3 py-1 text-ink-soft">
+          {platform}
+        </span>
+      ))}
+    </div>
+  );
+}
+
 export default async function AppsPage() {
   const { t } = await getDictionary();
 
@@ -20,9 +47,7 @@ export default async function AppsPage() {
       />
       <div className="mx-auto grid max-w-6xl gap-6 px-5 py-14 sm:px-8 md:grid-cols-2">
         <article className="flex flex-col rounded-[1.75rem] border border-line bg-paper p-7">
-          <span className="w-fit rounded-full bg-forest/12 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-forest">
-            {t.appsPage.live}
-          </span>
+          <AppBadges status={t.appsPage.live} />
           <h2 className="font-display mt-5 text-3xl font-semibold text-ink">
             Boardhood
           </h2>
@@ -38,9 +63,7 @@ export default async function AppsPage() {
         </article>
 
         <article className="flex flex-col rounded-[1.75rem] border border-line bg-paper p-7">
-          <span className="w-fit rounded-full bg-forest/12 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-forest-deep">
-            {t.sharelog.availability}
-          </span>
+          <AppBadges status={t.appsPage.live} />
           <h2 className="font-display mt-5 text-3xl font-semibold text-ink">
             Sharelog
           </h2>
@@ -56,9 +79,7 @@ export default async function AppsPage() {
         </article>
 
         <article className="flex flex-col rounded-[1.75rem] border border-line bg-paper p-7">
-          <span className="w-fit rounded-full bg-wood/25 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-ink-soft">
-            {t.coffeenchat.status}
-          </span>
+          <AppBadges status={t.coffeenchat.status} inDevelopment />
           <h2 className="font-display mt-5 text-3xl font-semibold text-ink">
             {t.coffeenchat.title}
           </h2>
@@ -74,9 +95,7 @@ export default async function AppsPage() {
         </article>
 
         <article className="flex flex-col rounded-[1.75rem] border border-dashed border-line bg-cream p-7">
-          <span className="w-fit rounded-full bg-wood/25 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-ink-soft">
-            {t.appsPage.labNote}
-          </span>
+          <AppBadges status={t.appsPage.labNote} inDevelopment />
           <h2 className="font-display mt-5 text-3xl font-semibold text-ink">
             {t.appsPage.labTitle}
           </h2>
