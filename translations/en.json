@@ -64,73 +64,93 @@
     "labNote": "In development"
   },
   "boardhood": {
-    "kicker": "JamBox app",
     "title": "Boardhood",
-    "lede": "Discover board game communities, meet players, and keep every match organized in one place.",
+    "lede": "Meet nearby board gamers, organize a table, and keep a record of every game you play.",
     "appStore": "App Store",
     "playStore": "Google Play",
-    "featuresTitle": "What it holds",
-    "featureCommunityTitle": "Community",
-    "featureCommunityBody": "Share match moments, react and comment, and stay connected through profiles and posts.",
-    "featureMatchTitle": "Matchmaking",
-    "featureMatchBody": "Create or join rooms by date, location, or game. Find a nearby table or an online lobby.",
-    "featureRecordsTitle": "Records and collections",
-    "featureRecordsBody": "Submit results, review history, follow your stats, and curate the games you own.",
-    "supportTitle": "Support and policies",
-    "supportBody": "Boardhood is designed and operated by JamBox. Privacy, terms, and help live on this site so they stay with the studio — not a parked page.",
     "privacy": "Boardhood privacy",
     "terms": "Terms of use",
-    "support": "Get support"
+    "support": "Get support",
+    "headline": "Find your next",
+    "accent": "game night.",
+    "endTitle": "Ready to play?",
+    "screens": [
+      "Board game collection",
+      "Group schedule and game rooms",
+      "Match history and game stats"
+    ],
+    "highlights": [
+      [
+        "Build your shelf",
+        "Keep track of the games you own and pick one to bring to the table."
+      ],
+      [
+        "Find your players",
+        "Join a local game room, play online, or set a date and invite your group."
+      ],
+      [
+        "Track every match",
+        "Log scores and wins to see which games and genres you play most."
+      ]
+    ]
   },
   "sharelog": {
-    "kicker": "JamBox app",
     "title": "Sharelog",
-    "availability": "Available now on iOS and Android",
-    "lede": "A personal trail of the links and text you save. Capture on your device, sign in for shared folders, and choose whether to sync your private trail across devices.",
+    "lede": "Save links from any app with a tap. Find that recipe, reel, or weekend spot in one searchable collection.",
     "playStore": "Google Play",
     "appStore": "App Store",
-    "featuresTitle": "What it holds",
-    "featureTrailTitle": "Your trail",
-    "featureTrailBody": "Shares land in one feed: All, To me, and To others. Add notes, memos, and categories, then search when you need them again.",
-    "featurePrivateTitle": "Local saves, optional sync",
-    "featurePrivateBody": "Use a guest trail without an account. Sign in with Google, Apple, or Kakao for account features, then explicitly enable private sync or import guest saves when you choose.",
-    "featureExportTitle": "Export and import",
-    "featureExportBody": "Export or import your trail as JSON. Uninstalling the app does not delete an account or cloud data; use account deletion for that.",
-    "supportTitle": "Support and policies",
-    "supportBody": "Read how local saves, sign-in, private sync, and shared folders use your information. You can also request account and associated-data deletion without installing the app.",
     "privacy": "Sharelog privacy",
     "terms": "Terms of use",
     "support": "Get support",
-    "featureSharedTitle": "Shared folders",
-    "featureSharedBody": "Collect selected links with other members. Shared items show who added them; personal notes and read status stay separate from the shared record.",
-    "deleteAccount": "Delete your Sharelog account"
+    "deleteAccount": "Delete your Sharelog account",
+    "headline": "Save it now.",
+    "accent": "Find it later.",
+    "endTitle": "Keep your next find.",
+    "screens": [
+      "Saved links with photo previews",
+      "Your collection in grid view",
+      "A saved link with a note and categories"
+    ],
+    "highlights": [
+      [
+        "Save from any app",
+        "Tap Share and choose Sharelog to save a link. You can start without an account."
+      ],
+      [
+        "Find it in seconds",
+        "Search your notes and categories, even if you forget which app you saw it in."
+      ],
+      [
+        "Collect together",
+        "Sign in to share folders with friends. Turn on private sync when you want your own saves on another device."
+      ]
+    ]
   },
   "coffeenchat": {
-    "kicker": "JamBox app · Professional connections",
     "title": "Coffee & Chat",
-    "headline": "Meet for coffee. Mean it.",
-    "lede": "Meet people through their work and interests. Start a conversation, choose a cafe or an online session, and make time to talk.",
+    "headline": "Meet someone",
+    "lede": "Find people who share your interests and make a plan to talk at a café or online.",
     "status": "In development",
-    "explore": "Explore the idea",
-    "stepsTitle": "From an introduction to a conversation",
-    "stepDiscoverTitle": "Find someone to meet",
-    "stepDiscoverBody": "Explore people and their interests, then say hello.",
-    "stepPlanTitle": "Make a plan",
-    "stepPlanBody": "Choose a time and a public cafe, or arrange an online session.",
-    "stepMeetTitle": "Meet and follow up",
-    "stepMeetBody": "Show up, exchange ideas, and save what you want to remember.",
-    "featuresTitle": "Make room for a real conversation.",
-    "featurePeopleTitle": "A person beyond a job title",
-    "featurePeopleBody": "Explore profiles, professional experience, interests, and what people are working on this week. Find a reason to start a conversation.",
-    "featureMeetTitle": "A time and place to talk",
-    "featureMeetBody": "Propose a public cafe or an online Coffee Chat. Agree on the details and keep upcoming plans together.",
-    "featureCommunityTitle": "Keep the conversation going",
-    "featureCommunityBody": "Share thoughts, join an Open Table, or ask a question. After a meetup, keep a private note or share a takeaway with the community.",
-    "developmentTitle": "A new app from JamBox",
+    "explore": "Explore the app",
     "developmentBody": "We’re building Coffee & Chat for Korea and the United States, with English and Korean support. The app is in development; public availability will be announced here.",
-    "contactBody": "Have a product question, feedback, or a partnership idea? Get in touch with the studio.",
     "contact": "Contact JamBox",
-    "allApps": "All JamBox apps"
+    "accent": "over coffee.",
+    "endTitle": "The first cup is brewing.",
+    "artAlt": "Illustration of the Coffee Passport journal",
+    "highlights": [
+      [
+        "Find common ground",
+        "See what someone is working on this week and start with a question about it."
+      ],
+      [
+        "Make a plan",
+        "Join an open coffee chat nearby or suggest a time to meet online."
+      ],
+      [
+        "Keep a Coffee Passport",
+        "Collect stamps as you meet people and jot down what you want to remember in a private journal."
+      ]
+    ]
   },
   "sharelogInvite": {
     "title": "Open in Sharelog",
@@ -353,5 +373,17 @@
     "localBody": "After verifying deletion, the app clears the current account’s local records, settings, folder cache, and pending captures. Cached image or media files may remain. An email request cannot remotely erase files from an offline device, your guest trail, or exports. Remove those copies separately if needed. Deleting your Sharelog account does not delete your Google, Apple, or Kakao account.",
     "privacyLink": "Read the Sharelog Privacy Policy",
     "providerLink": "Firebase retention details"
+  },
+  "appLanding": {
+    "apple": "Download on the App Store",
+    "google": "Get it on Google Play",
+    "free": "Free to download",
+    "stores": "Download the app",
+    "preview": "App previews",
+    "previous": "Previous screen",
+    "next": "Next screen",
+    "overview": "Features",
+    "help": "Support and policies",
+    "more": "All apps"
   }
 }
